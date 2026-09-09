@@ -46,19 +46,22 @@ void deallocate(Stack **start) {
 }
 
 void *peek(Stack *start) {
-  int temp = start->data.flag[start->size + 1];
+  if (is_empty(start)) {
+    return NULL;
+  }
+  int temp = start->data.flag[start->size - 1];
   if (temp == int_f) {
-    return &((int *)(start->data.arr))[start->size + 1];
+    return &((int *)(start->data.arr))[start->size - 1];
   } else if (temp == char_f) {
-    return &((char *)(start->data.arr))[start->size + 1];
+    return &((char *)(start->data.arr))[start->size - 1];
   } else if (temp == float_f) {
-    return &((float *)(start->data.arr))[start->size + 1];
+    return &((float *)(start->data.arr))[start->size - 1];
   } else if (temp == str_f) {
-    return ((char **)(start->data.arr))[start->size + 1];
+    return ((char **)(start->data.arr))[start->size - 1];
   } else if (temp == long_f) {
-    return &((long *)(start->data.arr))[start->size + 1];
+    return &((long *)(start->data.arr))[start->size - 1];
   } else if (temp == double_f) {
-    return &((double *)(start->data.arr))[start->size + 1];
+    return &((double *)(start->data.arr))[start->size - 1];
   } else {
     return NULL;
   }
@@ -95,19 +98,19 @@ void *pop(Stack *start) {
     return NULL;
   }
   start->size--;
-  int temp = start->data.flag[start->size + 1];
+  int temp = start->data.flag[start->size];
   if (temp == int_f) {
-    return &((int *)(start->data.arr))[start->size + 1];
+    return &((int *)(start->data.arr))[start->size];
   } else if (temp == char_f) {
-    return &((char *)(start->data.arr))[start->size + 1];
+    return &((char *)(start->data.arr))[start->size];
   } else if (temp == float_f) {
-    return &((float *)(start->data.arr))[start->size + 1];
+    return &((float *)(start->data.arr))[start->size];
   } else if (temp == str_f) {
-    return ((char **)(start->data.arr))[start->size + 1];
+    return ((char **)(start->data.arr))[start->size];
   } else if (temp == long_f) {
-    return &((long *)(start->data.arr))[start->size + 1];
+    return &((long *)(start->data.arr))[start->size];
   } else if (temp == double_f) {
-    return &((double *)(start->data.arr))[start->size + 1];
+    return &((double *)(start->data.arr))[start->size];
   } else {
     return NULL;
   }
@@ -191,9 +194,13 @@ void emptyStack(Stack *start) {
 
 void expand_stack(Stack **start) {
   if (is_full(*start)) {
-    Stack *temp;
-    temp->data.arr = realloc((*start)->data.arr, (*start)->capacity * 2);
-    (*start)->data.arr = temp->data.arr;
+    void *new_arr = realloc((*start)->data.arr, (*start)->capacity * 2 * sizeof(void *));
+    int *new_flag = realloc((*start)->data.flag, (*start)->capacity * 2 * sizeof(int));
+    if (new_arr && new_flag) {
+      (*start)->data.arr = new_arr;
+      (*start)->data.flag = new_flag;
+      (*start)->capacity *= 2;
+    }
   } else {
     printf("Stack still not full !\n");
   }

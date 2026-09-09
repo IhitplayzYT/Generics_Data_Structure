@@ -380,8 +380,6 @@ void delete_elem(Node **head, void *data) {
     return;
   }
   Node *temp = cur->next;
-  printf("TEMP:%d\n", *(int *)temp->data.data);
-  printf("CUR:%d\n", *(int *)cur->data.data);
   cur->next = temp->next;
   free(temp);
 }

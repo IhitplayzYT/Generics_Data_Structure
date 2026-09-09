@@ -29,6 +29,7 @@ Queue *init_queue() {
   }
   queue->end = queue->start = NULL;
   queue->len = 0;
+  return queue;
 }
 
 void enque(Queue *queue, void *data, int flag) {

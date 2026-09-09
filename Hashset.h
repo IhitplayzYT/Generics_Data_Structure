@@ -174,11 +174,11 @@ bool in_set(Node_h **arr, void *data) {
     while (ptr != NULL) {
       if (ptr->flag == 0 && *((int *)ptr->data) == *((int *)data)) {
         return true;
-      } else if (ptr->flag == 0 && !strcmp((char *)data, (char *)ptr->data)) {
+      } else if (ptr->flag == 1 && strcmp((char *)data, (char *)ptr->data) == 0) {
         return true;
       }
       ptr = ptr->next;
     }
-    return false;
   }
+  return false;
 }

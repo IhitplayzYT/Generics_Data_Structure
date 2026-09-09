@@ -74,7 +74,7 @@ Node_d *add_beggining(Node_d **head, void *data, int type) {
   node->next = *head;
   node->next->prev = node;
   *head = node;
-  (*head)->data.len = (*head)->next->data.len++;
+  (*head)->data.len = (*head)->next->data.len + 1;
   return node;
 }
 
@@ -277,17 +277,17 @@ void delete_at(Node_d **head, int index) {
   if (*head == NULL || list_length(*head) <= index) {
     return;
   }
-  if (index == 0) {
-    if ((*head)->next != NULL) {
-      (*head)->next->data.len = --(*head)->data.len;
-      *head = (*head)->next;
-    }
-  }
-
   Node_d *cur = *head;
   if (index == 0) {
-    *head = (*head)->next;
-    free((*head)->prev);
+    if ((*head)->next != NULL) {
+      Node_d *temp = *head;
+      *head = (*head)->next;
+      (*head)->prev = NULL;
+      free(temp);
+    } else {
+      free(*head);
+      *head = NULL;
+    }
     return;
   }
   for (int i = 0; i < index - 1; i++) {
@@ -307,45 +307,45 @@ void delete_elem(Node_d **head, void *data) {
   int found = 0;
   if (cur->data.flag == char_f) {
     if (*(char *)cur->data.data == *(char *)data) {
-      (*head)->next->data.len = (*head)->data.len--;
       *head = cur->next;
+      if (*head) (*head)->prev = NULL;
       free(cur);
       return;
     }
   } else if (cur->data.flag == int_f) {
     if (*(int *)cur->data.data == *(int *)data) {
-      (*head)->next->data.len = (*head)->data.len--;
       *head = cur->next;
+      if (*head) (*head)->prev = NULL;
       free(cur);
       return;
     }
   } else if (cur->data.flag == str_f) {
     if (strcmp((char *)cur->data.data, (char *)data) == 0) {
-      (*head)->next->data.len = (*head)->data.len--;
       *head = cur->next;
+      if (*head) (*head)->prev = NULL;
       free(cur);
       return;
     }
   } else if (cur->data.flag == float_f) {
     if ((int)((*(float *)cur->data.data) * 100) ==
         (int)(*(float *)data * 100)) {
-      (*head)->next->data.len = (*head)->data.len--;
       *head = cur->next;
+      if (*head) (*head)->prev = NULL;
       free(cur);
       return;
     }
   } else if (cur->data.flag == long_f) {
     if (*(long *)cur->data.data == *(long *)data) {
-      (*head)->next->data.len = (*head)->data.len--;
       *head = cur->next;
+      if (*head) (*head)->prev = NULL;
       free(cur);
       return;
     }
   } else if (cur->data.flag == double_f) {
     if ((int)(*(double *)cur->data.data * 100) ==
         (int)(*(double *)data * 100)) {
-      (*head)->next->data.len = (*head)->data.len--;
       *head = cur->next;
+      if (*head) (*head)->prev = NULL;
       free(cur);
       return;
     }

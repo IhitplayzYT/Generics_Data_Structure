@@ -109,7 +109,7 @@ void addchild(Node_t **root, void *data_to_find, void *data_to_insert, int flag,
     }
 
   } else if (temp->flag == str_f &&
-             (char *)temp->data == (char *)data_to_find) {
+             strcmp((char *)temp->data, (char *)data_to_find) == 0) {
     if (temp->left == NULL) {
       temp->left = init_node(data_to_insert, flag);
       *found = 1;
